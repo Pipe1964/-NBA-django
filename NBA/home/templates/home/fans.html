@@ -1,0 +1,118 @@
+{% extends 'home/base.html' %}
+
+{% block content %}
+
+<style>
+    .fans-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .fan-card {
+        background: #111;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+    }
+
+    .fan-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(232, 7, 7, 0.8);
+    }
+
+    .fan-card img {
+         width: 100%;
+        height: 260px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+    }
+
+    .fan-info {
+        padding: 15px;
+        color: white;
+    }
+
+    .fan-info h3 {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .fan-info p {
+        font-size: 14px;
+        color: #ccc;
+    }
+
+    .fan-team {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #f39c12;
+    }
+
+    .titulo-fans {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 32px;
+        color: white;
+    }
+
+    body {
+        background: linear-gradient(to right,rgb(157, 148, 148), #1c1c1c);
+        .volver-container {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.btn-volver {
+    background: #f39c12;
+    color: black;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-volver:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+    }
+</style>
+
+
+
+
+    </a>
+</div>
+<h2 class="titulo-fans">Fans Famosos NBA</h2>
+<div class="fans-container">
+    {% for fan in fans %}
+        <div class="fan-card">
+            {% if fan.imagen %}
+                <img src="{{ fan.imagen.url }}" alt="{{ fan.nombre }}">
+            {% endif %}
+
+            <div class="fan-info">
+                <h3>{{ fan.nombre }}</h3>
+                <p>{{ fan.descripcion }}</p>
+                <div class="fan-team">
+                    {{ fan.equipo.nombre }}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="volver-container">
+    <a href="{% url 'index' %}" class="btn-volver">
+        ← Volver al Inicio
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="equipos-section">
+    <h1 class="titulo">Equipos NBA</h1>
+
+    <div class="equipos-grid">
+        {% for equipo in equipos %}
+        <div class="card">
+
+            {% if equipo.imagen %}
+                <img src="{{ equipo.imagen.url }}" alt="{{ equipo.nombre }}">
+            {% else %}
+                <img src="{% static 'images/no-image.png' %}" alt="Sin imagen">
+            {% endif %}
+
+            <h3>{{ equipo.nombre }}</h3>
+
+  <a href="{% url 'detalle_equipo' equipo.id %}" class="btn-detalle">
+    Más detalles
+</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

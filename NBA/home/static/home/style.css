@@ -1,0 +1,158 @@
+/* Barra de navegación */
+.navbar {
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin-right: 10px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.navbar a:hover {
+    background-color: #555;
+}
+
+/* Contenedor principal */
+.container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #222;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+li {
+    padding: 5px 0;
+}
+
+/* Fondo general */
+.detalle-container {
+    background: linear-gradient(135deg, #1d428a, #c8102e);
+    padding: 40px;
+    border-radius: 15px;
+    color: white;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
+    
+}
+
+/* Título */
+.detalle-titulo {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+/* Imagen equipo */
+.equipo-img {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: 200px;
+}
+
+/* Cajas de información */
+.info-box, .descripcion-box {
+    background-color: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Jugador */
+.jugador-section {
+    text-align: center;
+}
+
+.jugador-card {
+    background-color: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    display: inline-block;
+    margin-top: 15px;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+}
+
+.jugador-card img {
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+/* Botón volver */
+.volver-container {
+    text-align: center;
+    margin-top: 40px;
+    
+}
+
+.btn-volver {
+    display: inline-block;
+    padding: 12px 25px;
+    background: white;
+    color: #1d428a;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-volver:hover {
+    background: #c8102e;
+    color: white;
+    transform: scale(1.05);
+}
+
+.fans-wrapper {
+    padding: 60px 20px;
+    background: #f2f2f2;
+    min-height: 100vh;
+}
+
+.fans-titulo {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+.fans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.fan-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.fan-card:hover {
+    transform: translateY(-5px);
+}
+
+.fan-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}

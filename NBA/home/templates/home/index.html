@@ -1,0 +1,15 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Bienvenido a la NBA </h1>
+        <h3>Explora equipos y fans</h3>
+        <div class="buttons">
+            <a href="{% url 'equipos' %}" class="btn">Ver Equipos</a>
+            <a href="{% url 'fans' %}" class="btn">Ver Fans</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

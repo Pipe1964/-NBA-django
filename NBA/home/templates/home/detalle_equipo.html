@@ -1,0 +1,74 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .btn-volver {
+    background: #f39c12;
+    color: black;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-volver:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+</style>
+
+    </a>
+</div>
+
+</div>
+
+<div class="detalle-wrapper"
+     style="--color-equipo: {{ equipo.color_principal }};">
+
+    <div class="detalle-container">
+
+        <h1 class="detalle-titulo">{{ equipo.nombre }}</h1>
+
+        {% if equipo.imagen %}
+            <img src="{{ equipo.imagen.url }}" class="equipo-img">
+        {% endif %}
+
+        <div class="info-box">
+            <p><strong>Ciudad:</strong> {{ equipo.ciudad }}</p>
+            <p><strong>Entrenador:</strong> {{ equipo.entrenador }}</p>
+            <p><strong>Títulos NBA:</strong> {{ equipo.titulos }}</p>
+        </div>
+
+        <div class="descripcion-box">
+            <h2>Descripción</h2>
+            <p>{{ equipo.descripcion }}</p>
+        </div>
+
+        <div class="jugador-section">
+            <h2>Jugador Destacado</h2>
+
+            {% if jugador_destacado %}
+                <div class="jugador-card">
+                    {% if jugador_destacado.imagen %}
+                        <img src="{{ jugador_destacado.imagen.url }}">
+                    {% endif %}
+                    <h3>{{ jugador_destacado.nombre }}</h3>
+                    <p>{{ jugador_destacado.posicion }}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="volver-container">
+            <a href="{% url 'equipos' %}" class="btn-volver">
+                ← Volver a Equipos
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+{% endblock %}
